@@ -4,9 +4,13 @@
 [`betweentwomidnights/ggml`](https://github.com/betweentwomidnights/ggml), the fork shared
 with `sa3.cpp` and `acestep.cpp`.
 
-Current pin: `e3db5210fe3ecdaa4d65b4c93d515f2cf15524b7`, the shared fork based on
-upstream GGML 0.29 ([betweentwomidnights/ggml#22](https://github.com/betweentwomidnights/ggml/pull/22)),
-replacing `b77ae790` (0.27). See [PR #7 validation](GGML_PR7_VALIDATION.md) for the 0.27
+Current pin: `ccf617d2b7d0c7e364dbd57c791fbb2d7ce402b5`, the shared fork based on
+upstream GGML 0.29. It is `e3db5210`
+([betweentwomidnights/ggml#22](https://github.com/betweentwomidnights/ggml/pull/22), which
+replaced `b77ae790` on 0.27), plus precompiled Metal libraries for macOS packages (`a373144b`,
+[#23](https://github.com/betweentwomidnights/ggml/pull/23)) and a Metal `DIAG_MASK_INF` kernel
+with its `test-backend-ops` cases ([#24](https://github.com/betweentwomidnights/ggml/pull/24)).
+audiocraft.cpp doesn't call that op. See [PR #7 validation](GGML_PR7_VALIDATION.md) for the 0.27
 CUDA/Vulkan checks and the MelodyFlow F32 precision correction.
 
 Historical backend correctness work: `f30f0cdc`
@@ -215,7 +219,7 @@ git submodule update --init --recursive
 Read the pin from a checkout rather than trusting this file:
 
 ```bash
-git -C ggml rev-parse HEAD          # e3db5210...
+git -C ggml rev-parse HEAD          # ccf617d2...
 git -C ggml log --oneline 19c5421c..HEAD
 ```
 
