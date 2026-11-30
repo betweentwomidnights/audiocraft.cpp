@@ -71,6 +71,24 @@ and submits the final zip for notarization when signing credentials are availabl
 Release builds require Developer ID and notarization credentials. Ad-hoc dry runs
 are allowed and are not distributable signed releases.
 
+### Reusing ggml-cuda
+
+Compiling `ggml-cuda.dll` is over 90% of a Windows build: close to two hours on a
+hosted runner. It depends only on the ggml pin, the CUDA toolkit, the compiler,
+and how `CMakeLists.txt` and `ci/package-windows.ps1` configure ggml.
+`ci\package-windows.ps1 -PrintGgmlCudaKey` names all of that, leaving out the
+`project(VERSION)` line, so a version bump alone doesn't change it.
+
+`release.yml` builds the DLL in its own job with `-GgmlCudaOnly` and keeps it,
+with the CUDA runtime, as a 90-day attested artifact named `ggml-cuda-<key>`. A
+later run with the same key packages that build with `-PrebuiltCuda` instead of
+compiling, so a release after a dry run takes minutes and ships the DLL the dry
+run tested. The packaging job checks the build's attestation against this
+repository's `release.yml`, and the package script refuses a bundle whose key
+isn't the one the checkout computes. `BUILD-INFO.json` names the run and commit
+that built the DLL. Dispatch with `-f rebuild_ggml_cuda=true` to compile
+regardless. Pull requests skip the job and package CPU-only, as before.
+
 ## Workflow and release checklist
 
 `release.yml` runs on published releases or manual dispatch. Empty `tag` is a dry
@@ -85,7 +103,9 @@ packaging. Full dispatch/release builds include both Windows GPU backends.
    APPLE_NOTARY_KEY_P8 (base64), APPLE_NOTARY_KEY_ID, APPLE_NOTARY_ISSUER_ID.
 2. Dispatch with no tag, validate extracted Windows core+CUDA/Vulkan overlays on
    real GPUs, and verify universal macOS startup/signatures/notarization. The
-   `--props` device list must prove the backend actually loaded.
+   `--props` device list must prove the backend actually loaded. This is the
+   slow run when the ggml-cuda key has changed (see
+   [Reusing ggml-cuda](#reusing-ggml-cuda)); the release then reuses its build.
 3. Set the CMake version once, create its matching release tag, and publish only
    after the dry-run packages work. Model artifacts remain separate.
 4. Review SHA-256 assets and attestations. A downstream Gary manifest migration
