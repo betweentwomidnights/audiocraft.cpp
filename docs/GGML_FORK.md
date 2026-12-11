@@ -4,15 +4,18 @@
 [`betweentwomidnights/ggml`](https://github.com/betweentwomidnights/ggml), the fork shared
 with `sa3.cpp` and `acestep.cpp`.
 
-Current pin: `4789417a650f598c3fa70cfe59f9544d15d81a7a`, the shared fork based on
-upstream GGML 0.29. It is `e3db5210`
-([betweentwomidnights/ggml#22](https://github.com/betweentwomidnights/ggml/pull/22), which
-replaced `b77ae790` on 0.27), plus precompiled Metal libraries for macOS packages (`a373144b`,
+Current pin: `ab697e7b2034536150c9406cd6078b33a6af3105`, the shared fork moved onto
+upstream GGML v1.2.0 ([betweentwomidnights/ggml#26](https://github.com/betweentwomidnights/ggml/pull/26)).
+It carries the same training patch stack forward from `4789417a` on 0.29, which was `e3db5210`
+([#22](https://github.com/betweentwomidnights/ggml/pull/22), replacing `b77ae790` on 0.27) plus
+precompiled Metal libraries for macOS packages (`a373144b`,
 [#23](https://github.com/betweentwomidnights/ggml/pull/23)), a Metal `DIAG_MASK_INF` kernel
 with its `test-backend-ops` cases ([#24](https://github.com/betweentwomidnights/ggml/pull/24)),
 and a `GGML_METAL_N_CB` environment variable that sets how many command buffers a Metal backend
 splits each graph into ([#25](https://github.com/betweentwomidnights/ggml/pull/25)).
-audiocraft.cpp doesn't call that op or set that variable. See [PR #7 validation](GGML_PR7_VALIDATION.md) for the 0.27
+audiocraft.cpp doesn't call that op or set that variable.
+v1.2.0 also brings a Taylor-series ELU on Metal and Vulkan (llama/33226), which the SEANet
+codec uses; re-run codec parity on this pin. See [PR #7 validation](GGML_PR7_VALIDATION.md) for the 0.27
 CUDA/Vulkan checks and the MelodyFlow F32 precision correction.
 
 Historical backend correctness work: `f30f0cdc`
@@ -221,7 +224,7 @@ git submodule update --init --recursive
 Read the pin from a checkout rather than trusting this file:
 
 ```bash
-git -C ggml rev-parse HEAD          # 4789417a...
+git -C ggml rev-parse HEAD          # ab697e7b...
 git -C ggml log --oneline 19c5421c..HEAD
 ```
 
