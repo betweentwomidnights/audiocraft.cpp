@@ -16,7 +16,7 @@ int main() {
     enum ggml_prec full_precision, half_precision;
     std::memcpy(&full_precision, full_product->op_params, sizeof(full_precision));
     std::memcpy(&half_precision, half_product->op_params, sizeof(half_precision));
-    if (full_precision != GGML_PREC_F32 || half_precision != GGML_PREC_DEFAULT)
+    if (full_precision != GGML_PREC_F32 || half_precision != GGML_PREC_UNDEFINED)
         throw std::runtime_error("DiT precision policy changed a model tier incorrectly");
     ggml_free(ctx);
 }
