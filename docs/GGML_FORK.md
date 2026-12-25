@@ -4,9 +4,11 @@
 [`betweentwomidnights/ggml`](https://github.com/betweentwomidnights/ggml), the fork shared
 with `sa3.cpp` and `acestep.cpp`.
 
-Current pin: `ab697e7b2034536150c9406cd6078b33a6af3105`, the shared fork moved onto
-upstream GGML v1.2.0 ([betweentwomidnights/ggml#26](https://github.com/betweentwomidnights/ggml/pull/26)).
-It carries the same training patch stack forward from `4789417a` on 0.29, which was `e3db5210`
+Current pin: `b0281cbeb8a696aef5fef18965663d8aee7ca0d2`, the shared fork on upstream GGML v1.2.0
+(`ab697e7b`, [betweentwomidnights/ggml#26](https://github.com/betweentwomidnights/ggml/pull/26)) plus
+two opt-in CUDA features audiocraft.cpp doesn't use: `GGML_CUDA_GRAPHS_PRE_VOLTA`
+([#28](https://github.com/betweentwomidnights/ggml/pull/28)) and graph partitions
+([#29](https://github.com/betweentwomidnights/ggml/pull/29)). The v1.2.0 move carries the same training patch stack forward from `4789417a` on 0.29, which was `e3db5210`
 ([#22](https://github.com/betweentwomidnights/ggml/pull/22), replacing `b77ae790` on 0.27) plus
 precompiled Metal libraries for macOS packages (`a373144b`,
 [#23](https://github.com/betweentwomidnights/ggml/pull/23)), a Metal `DIAG_MASK_INF` kernel
@@ -224,7 +226,7 @@ git submodule update --init --recursive
 Read the pin from a checkout rather than trusting this file:
 
 ```bash
-git -C ggml rev-parse HEAD          # ab697e7b...
+git -C ggml rev-parse HEAD          # b0281cbe...
 git -C ggml log --oneline 19c5421c..HEAD
 ```
 
